@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, viewport-fit=cover" />
+  <title>San Valentín</title>
+  <style>
+    :root{
+      --hud-bg: rgba(255, 255, 255, 0.18);
+      --hud-border: rgba(255, 255, 255, 0.28);
+      --hud-text: rgba(255, 255, 255, 0.98);
+      --hud-shadow: rgba(0,0,0,0.28);
+
+      --panel-bg: rgba(255,255,255,0.16);
+      --panel-border: rgba(255,255,255,0.26);
+      --panel-text: rgba(255,255,255,0.98);
+      --panel-muted: rgba(255,255,255,0.78);
+      --panel-shadow: rgba(0,0,0,0.18);
+      --btn-bg: rgba(255,255,255,0.18);
+      --btn-border: rgba(255,255,255,0.25);
+      --btn-bg-hover: rgba(255,255,255,0.24);
+    }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body{
+      background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE2MDAgOTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmI2YzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmMGY2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iMzUlIiBjeT0iMjUlIiByPSI4MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CgogIDxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0idXJsKCNnKSIvPgogIDxjaXJjbGUgY3g9IjU2MCIgY3k9IjI2MCIgcj0iNTIwIiBmaWxsPSJ1cmwoI2dsb3cpIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSIxMjAwIiBjeT0iNTIwIiByPSI1NjAiIGZpbGw9InVybCgjZ2xvdykiIG9wYWNpdHk9IjAuMzUiLz4KCiAgPGcgb3BhY2l0eT0iMC4xNCIgZmlsbD0iI2IzMDAzYiI+CiAgICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYiLz4KICAgIDxjaXJjbGUgY3g9IjIyMCIgY3k9IjI1MCIgcj0iNSIvPgogICAgPGNpcmNsZSBjeD0iNDIwIiBjeT0iMTQwIiByPSI0Ii8+CiAgICA8Y2lyY2xlIGN4PSI1MjAiIGN5PSIzNjAiIHI9IjYiLz4KICAgIDxjaXJjbGUgY3g9Ijg2MCIgY3k9IjIyMCIgcj0iNSIvPgogICAgPGNpcmNsZSBjeD0iOTgwIiBjeT0iMzgwIiByPSI0Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMzgwIiBjeT0iMjYwIiByPSI2Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNTAwIiBjeT0iMTQwIiByPSI1Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNDYwIiBjeT0iNTIwIiByPSI0Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMjYwIiBjeT0iNTIwIiByPSI1Ii8+CiAgICA8Y2lyY2xlIGN4PSI5ODAiIGN5PSI2NDAiIHI9IjYiLz4KICAgIDxjaXJjbGUgY3g9IjY2MCIgY3k9IjcyMCIgcj0iNSIvPgogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iNjIwIiByPSI0Ii8+CiAgICA8Y2lyY2xlIGN4PSIyNjAiIGN5PSI1NDAiIHI9IjYiLz4KICAgIDxjaXJjbGUgY3g9IjE4MCIgY3k9IjgyMCIgcj0iNSIvPgogIDwvZz4KPC9zdmc+");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      touch-action: none;
+    }
+
+    /* Fondo animado: columnas de corazones (izq baja, der sube) */
+    #bgHearts{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #bgHearts .col{
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      width: clamp(110px, 16vw, 200px);
+      background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImgiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY3YWI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmNGQ4OCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjJlNjMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0zMiw2MAogICAgICAgICAgIEMzMiwzNCA1NCwyMiA3MiwzNAogICAgICAgICAgIEM4MCwzOSA4MCw0NiA4MCw1MgogICAgICAgICAgIEM4MCw0NiA4MCwzOSA4OCwzNAogICAgICAgICAgIEMxMDYsMjIgMTI4LDM0IDEyOCw2MAogICAgICAgICAgIEMxMjgsOTIgOTgsMTEyIDgwLDEyOAogICAgICAgICAgIEM2MiwxMTIgMzIsOTIgMzIsNjAgWiIKICAgICAgICBmaWxsPSJ1cmwoI2gpIi8+CiAgPHBhdGggZD0iTTQwLDU0IEM0MCw0MCA1NiwzMiA2OCw0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMzUiLz4KPC9zdmc+");
+      background-repeat: repeat-y;
+      background-size: clamp(64px, 10vw, 120px) auto;
+      background-position-x: center;
+      opacity: 0.55;
+      filter: drop-shadow(0 12px 22px rgba(0,0,0,0.14));
+      mix-blend-mode: soft-light;
+    }
+    #bgHearts .left{ left: 0; animation: heartsDown 9.5s linear infinite; }
+    #bgHearts .right{ right: 0; animation: heartsUp 9.5s linear infinite; opacity: 0.48; }
+
+    @keyframes heartsDown {
+      from { background-position-y: 0px; }
+      to   { background-position-y: 420px; }
+    }
+    @keyframes heartsUp {
+      from { background-position-y: 420px; }
+      to   { background-position-y: 0px; }
+    }
+
+    canvas{
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+    #treeCanvas{ z-index: 1; }
+    #textCanvas{ z-index: 2; }
+
+    /* Panel flotante: YouTube */
+    #videoPanel{
+      position: fixed;
+      z-index: 3;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(520px, 38vw);
+      max-width: calc(100vw - 32px);
+
+      padding: 12px 12px 10px;
+      border-radius: 18px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 14px 28px var(--panel-shadow);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--panel-text);
+      user-select: none;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+    #videoPanel h2{
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.95;
+      line-height: 1.25;
+    }
+    #videoPanel .sub{
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--panel-muted);
+      line-height: 1.25;
+    }
+    .row{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn{
+      appearance: none;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--panel-text);
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .btn:hover{ background: var(--btn-bg-hover); }
+    .btn:active{ transform: translateY(1px); }
+
+    #videoWrap{
+      margin-top: 10px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.18);
+    }
+    #videoWrap iframe{
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    #hint{
+      margin-top: 8px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.25;
+    }
+
+    /* HUD contador */
+    #hud{
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+      text-align: center;
+      color: var(--hud-text);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      user-select: none;
+      max-width: min(92vw, 520px);
+    }
+    #hud .label{
+      font-size: 12px;
+      font-weight: 800;
+      text-shadow: 0 2px 10px var(--hud-shadow);
+      opacity: 0.95;
+      line-height: 1.15;
+    }
+    #hud .value{
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 900;
+      text-shadow: 0 2px 10px var(--hud-shadow);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* Responsivo: en pantallas angostas, el panel baja */
+    @media (max-width: 820px){
+      #videoPanel{
+        right: 12px;
+        left: 12px;
+        top: auto;
+        bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+        transform: none;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="bgHearts" aria-hidden="true">
+    <div class="col left"></div>
+    <div class="col right"></div>
+  </div>
+
+  <canvas id="treeCanvas"></canvas>
+  <canvas id="textCanvas"></canvas>
+
+  <aside id="videoPanel">
+    <div>
+      <h2>Until I Found You — YouTube</h2>
+      <div class="sub">Video incrustado (requiere internet; la animación sigue funcionando offline).</div>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="openYT">Abrir en YouTube</button>
+      <button class="btn" id="togglePanel">Ocultar</button>
+    </div>
+
+    <div id="videoWrap">
+      <iframe
+        id="ytFrame"
+        src="https://www.youtube.com/embed/Vl4pgNGxbAI?rel=0&modestbranding=1&playsinline=1"
+        title="YouTube video player"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <div id="hint">Tip: clic/touch en la pantalla (fuera de este panel) hace que la palabra actual se forme al instante.</div>
+  </aside>
+
+  <div id="hud" aria-live="polite">
+    <div class="label">MUY ENAMORADO DESDE</div>
+    <div class="value" id="sinceValue">—</div>
+  </div>
+
+  <script>
+  "use strict";
+
+  /**
+   * =========================
+   * CONFIG (EDITABLE)
+   * =========================
+   */
+  const CONFIG = {
+    // Render
+    dprMax: 2,
+
+    // Sprites (tamaños en CSS px)
+    treeHeartBigSize: 58,
+    leafHeartSize: 22,
+    textHeartSize: 11,
+
+    // Árbol (formación) ✅ lento al abrir
+    treeDrawSegmentsPerSecond: 80,
+    crownHeartCount: 120,
+    crownScale: 0.33,
+    crownSpring: 5.8,
+    crownDamping: 6.8,
+    crownSettleRadius: 8,
+    crownSettleThreshold: 0.92,
+    crownMaxTime: 16.0,
+
+    // Hojas cayendo
+    leavesPerSecond: 10,
+    leafGravity: 760,
+    leafWindStrength: 95,
+    leafMaxCount: 260,
+    leafDrag: 0.994,
+
+    // Texto (partículas)
+    textBaseSpeed: 0.78,
+    textMaxParticles: 1400,
+    textSampleGap: 6,
+    textSettleThreshold: 0.93,
+    textSettleRadius: 9,
+    textSettleStableTime: 0.35,
+    textMinFormTime: 0.90,
+    textHoldAfterFormed: 2.0,
+    textMaxWordTime: 9.0,
+    textSpawnJitter: 44,
+    textReseedDistance: 240,
+    textSpring: 18.5,
+    textDamping: 11.5,
+
+    // Click: SOLO palabra actual al instante
+    instantCurrentWordOnClick: true
+  };
+
+  /**
+   * =========================
+   * UI: panel video
+   * =========================
+   */
+  const videoPanel = document.getElementById("videoPanel");
+  const togglePanel = document.getElementById("togglePanel");
+  const openYT = document.getElementById("openYT");
+  const ytUrl = "https://www.youtube.com/watch?v=Vl4pgNGxbAI";
+
+  openYT.addEventListener("click", () => {
+    window.open(ytUrl, "_blank", "noopener,noreferrer");
+  });
+  togglePanel.addEventListener("click", () => {
+    const wrap = document.getElementById("videoWrap");
+    const hidden = wrap.style.display === "none";
+    wrap.style.display = hidden ? "block" : "none";
+    togglePanel.textContent = hidden ? "Ocultar" : "Mostrar";
+  });
+
+  /**
+   * =========================
+   * Utils
+   * =========================
+   */
+  const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+  const lerp  = (a, b, t) => a + (b - a) * t;
+
+  let _seed = (Math.random() * 1e9) | 0;
+  function rnd() {
+    _seed ^= _seed << 13; _seed |= 0;
+    _seed ^= _seed >>> 17;
+    _seed ^= _seed << 5;  _seed |= 0;
+    return ((_seed >>> 0) / 4294967296);
+  }
+  function rndRange(a, b){ return a + (b - a) * rnd(); }
+  function rndInt(n){ return (rnd() * n) | 0; }
+  function rndN() {
+    let u = 0, v = 0;
+    while (u === 0) u = rnd();
+    while (v === 0) v = rnd();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function colorMix(hex, mixTo, t){
+    const a = parseInt(hex.slice(1), 16);
+    const b = parseInt(mixTo.slice(1), 16);
+    const ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
+    const br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+    const rr = (lerp(ar, br, t) + 0.5) | 0;
+    const rg = (lerp(ag, bg, t) + 0.5) | 0;
+    const rb = (lerp(ab, bb, t) + 0.5) | 0;
+    return `rgb(${rr},${rg},${rb})`;
+  }
+
+  /**
+   * =========================
+   * Canvas setup
+   * =========================
+   */
+  const treeCanvas = document.getElementById("treeCanvas");
+  const textCanvas = document.getElementById("textCanvas");
+  const treeCtx = treeCanvas.getContext("2d", { alpha: true, desynchronized: true });
+  const textCtx = textCanvas.getContext("2d", { alpha: true, desynchronized: true });
+
+  const treeInk = document.createElement("canvas");
+  const treeInkCtx = treeInk.getContext("2d", { alpha: true, desynchronized: true });
+  const treeStatic = document.createElement("canvas");
+  const treeStaticCtx = treeStatic.getContext("2d", { alpha: true, desynchronized: true });
+
+  const wordCanvas = document.createElement("canvas");
+  const wordCtx = wordCanvas.getContext("2d", { willReadFrequently: true });
+
+  let dpr = 1, W = 0, H = 0;
+  let layout = null;
+
+  function resize() {
+    const cssW = Math.max(1, Math.floor(window.innerWidth));
+    const cssH = Math.max(1, Math.floor(window.innerHeight));
+    dpr = Math.min(window.devicePixelRatio || 1, CONFIG.dprMax);
+
+    W = Math.floor(cssW * dpr);
+    H = Math.floor(cssH * dpr);
+
+    treeCanvas.width = W; treeCanvas.height = H;
+    textCanvas.width = W; textCanvas.height = H;
+    treeInk.width = W; treeInk.height = H;
+    treeStatic.width = W; treeStatic.height = H;
+
+    const S = Math.min(W, H);
+    layout = {
+      W, H, S,
+      cx: W * 0.5,
+      groundY: H * 0.86,
+      trunkTopY: H * 0.52,
+      crownCx: W * 0.5,
+      crownCy: H * 0.36,
+      crownScalePx: S * CONFIG.crownScale
+    };
+
+    buildSprites();
+    rebuildTreeGeometry(true);
+    rebuildCrownTargets(true);
+    rebuildTextTargets(true);
+  }
+
+  window.addEventListener("resize", () => {
+    if (!resize._queued) {
+      resize._queued = true;
+      requestAnimationFrame(() => { resize._queued = false; resize(); });
+    }
+  }, { passive: true });
+
+  /**
+   * =========================
+   * Sprites (pre-render)
+   * =========================
+   */
+  const SPRITES = { big: null, leaf: null, text: null };
+  const HEART_COLORS_BIG  = ["#ff2e63", "#ff4d88", "#ff7ab6"];
+  const HEART_COLORS_TEXT = ["#ffffff"]; // texto blanco
+
+  function drawHeartPath(ctx, size) {
+    ctx.beginPath();
+    ctx.moveTo(size * 0.5, size * 0.92);
+    ctx.bezierCurveTo(size * 0.12, size * 0.74, size * 0.02, size * 0.45, size * 0.17, size * 0.28);
+    ctx.bezierCurveTo(size * 0.32, size * 0.10, size * 0.49, size * 0.20, size * 0.5,  size * 0.33);
+    ctx.bezierCurveTo(size * 0.51, size * 0.20, size * 0.68, size * 0.10, size * 0.83, size * 0.28);
+    ctx.bezierCurveTo(size * 0.98, size * 0.45, size * 0.88, size * 0.74, size * 0.5,  size * 0.92);
+    ctx.closePath();
+  }
+
+  function makeHeartBaseSprite(sizePx, colorHex, glossyStrength, shadowColorOverride) {
+    const c = document.createElement("canvas");
+    c.width = c.height = sizePx;
+    const ctx = c.getContext("2d", { alpha: true });
+
+    const s = sizePx;
+    const pad = s * 0.06;
+
+    ctx.clearRect(0,0,s,s);
+    ctx.save();
+    ctx.translate(pad, pad);
+    ctx.scale((s - pad*2) / s, (s - pad*2) / s);
+
+    ctx.save();
+    ctx.shadowColor = shadowColorOverride || "rgba(0,0,0,0.28)";
+    ctx.shadowBlur = s * 0.12;
+    ctx.shadowOffsetY = s * 0.06;
+    drawHeartPath(ctx, s);
+    ctx.fillStyle = "rgba(0,0,0,0.001)";
+    ctx.fill();
+    ctx.restore();
+
+    const grad = ctx.createLinearGradient(s*0.10, s*0.08, s*0.92, s*0.96);
+    grad.addColorStop(0, colorMix(colorHex, "#ffffff", 0.14));
+    grad.addColorStop(0.45, colorHex);
+    grad.addColorStop(1, colorMix(colorHex, "#4d001a", 0.16));
+
+    drawHeartPath(ctx, s);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.lineWidth = Math.max(1, s * 0.03);
+    ctx.strokeStyle = colorHex === "#ffffff" ? "rgba(255,160,200,0.22)" : "rgba(255,255,255,0.18)";
+    ctx.stroke();
+
+    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = glossyStrength;
+    ctx.save();
+    ctx.translate(s*0.06, s*0.02);
+    ctx.scale(0.88, 0.88);
+    drawHeartPath(ctx, s);
+    const hgrad = ctx.createRadialGradient(s*0.36, s*0.26, s*0.02, s*0.36, s*0.26, s*0.56);
+    hgrad.addColorStop(0, "rgba(255,255,255,0.92)");
+    hgrad.addColorStop(1, "rgba(255,255,255,0.0)");
+    ctx.fillStyle = hgrad;
+    ctx.fill();
+    ctx.restore();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+
+    if (colorHex === "#ffffff") {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = 0.16;
+      ctx.shadowColor = "rgba(255,80,150,0.45)";
+      ctx.shadowBlur = s * 0.22;
+      drawHeartPath(ctx, s);
+      ctx.fillStyle = "rgba(255,120,190,0.20)";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+    return c;
+  }
+
+  function rotateSprite(baseCanvas, angleRad) {
+    const s = baseCanvas.width;
+    const out = document.createElement("canvas");
+    out.width = out.height = s;
+    const ctx = out.getContext("2d", { alpha: true });
+    ctx.translate(s/2, s/2);
+    ctx.rotate(angleRad);
+    ctx.drawImage(baseCanvas, -s/2, -s/2);
+    return out;
+  }
+
+  function buildSprites() {
+    if (!layout) return;
+    const bigSizePx  = Math.max(8, Math.floor(CONFIG.treeHeartBigSize * dpr));
+    const leafSizePx = Math.max(6, Math.floor(CONFIG.leafHeartSize * dpr));
+    const txtSizePx  = Math.max(5, Math.floor(CONFIG.textHeartSize * dpr));
+    const angles = 8;
+
+    SPRITES.big = HEART_COLORS_BIG.map(col => {
+      const base = makeHeartBaseSprite(bigSizePx, col, 0.55);
+      const set = new Array(angles);
+      for (let i=0;i<angles;i++) set[i] = rotateSprite(base, (i/angles) * Math.PI*2);
+      return set;
+    });
+
+    SPRITES.leaf = HEART_COLORS_BIG.map(col => {
+      const base = makeHeartBaseSprite(leafSizePx, col, 0.35);
+      const set = new Array(angles);
+      for (let i=0;i<angles;i++) set[i] = rotateSprite(base, (i/angles) * Math.PI*2);
+      return set;
+    });
+
+    SPRITES.text = HEART_COLORS_TEXT.map(col =>
+      makeHeartBaseSprite(txtSizePx, col, 0.20, "rgba(0,0,0,0.22)")
+    );
+  }
+
+  /**
+   * =========================
+   * Árbol: geometría (curvas Bézier -> segmentos)
+   * =========================
+   */
+  let treeStage = 0;
+  let treeSegments = [];
+  let segCursor = 0;
+  let segCursorInt = 0;
+  let treeProgress01 = 0;
+  let stageTimer = 0;
+
+  function bezier3(p0,p1,p2,p3,t){
+    const it = 1 - t;
+    const a = it*it*it;
+    const b = 3*it*it*t;
+    const c = 3*it*t*t;
+    const d = t*t*t;
+    return {
+      x: a*p0.x + b*p1.x + c*p2.x + d*p3.x,
+      y: a*p0.y + b*p1.y + c*p2.y + d*p3.y
+    };
+  }
+
+  function buildTreeSegments(lay){
+    const segs = [];
+    const S = lay.S;
+
+    const trunkW0 = Math.max(10*dpr, S * 0.026);
+    const trunkW1 = Math.max(5*dpr,  S * 0.010);
+
+    const p0 = { x: lay.cx,           y: lay.groundY };
+    const p1 = { x: lay.cx - S*0.04,  y: lay.groundY - S*0.18 };
+    const p2 = { x: lay.cx + S*0.05,  y: lay.groundY - S*0.36 };
+    const p3 = { x: lay.cx,           y: lay.trunkTopY };
+
+    function addCurve(q0,q1,q2,q3,w0,w1,steps){
+      let prev = bezier3(q0,q1,q2,q3,0);
+      for (let i=1;i<=steps;i++) {
+        const tt = i/steps;
+        const cur = bezier3(q0,q1,q2,q3,tt);
+        const w = lerp(w0,w1,tt);
+        segs.push({ x0: prev.x, y0: prev.y, x1: cur.x, y1: cur.y, w });
+        prev = cur;
+      }
+    }
+
+    const trunkSteps = clamp((S * 0.62 / (6*dpr)) | 0, 120, 320);
+    addCurve(p0,p1,p2,p3,trunkW0,trunkW1,trunkSteps);
+    return segs;
+  }
+
+  function rebuildTreeGeometry(preserveProgress){
+    if (!layout) return;
+    const prevProgress = preserveProgress ? treeProgress01 : 0;
+
+    treeSegments = buildTreeSegments(layout);
+    const total = treeSegments.length;
+
+    treeInkCtx.setTransform(1,0,0,1,0,0);
+    treeInkCtx.clearRect(0,0,W,H);
+
+    treeInkCtx.lineCap = "round";
+    treeInkCtx.lineJoin = "round";
+    treeInkCtx.strokeStyle = "rgba(20, 10, 14, 0.96)";
+    treeInkCtx.shadowColor = "rgba(0,0,0,0.28)";
+    treeInkCtx.shadowBlur = 14 * dpr;
+    treeInkCtx.shadowOffsetY = 6 * dpr;
+
+    segCursor = prevProgress * total;
+    segCursorInt = Math.floor(segCursor);
+
+    for (let i=0;i<segCursorInt;i++) {
+      const s = treeSegments[i];
+      treeInkCtx.lineWidth = s.w;
+      treeInkCtx.beginPath();
+      treeInkCtx.moveTo(s.x0, s.y0);
+      treeInkCtx.lineTo(s.x1, s.y1);
+      treeInkCtx.stroke();
+    }
+
+    treeProgress01 = total ? segCursor / total : 0;
+  }
+
+  /**
+   * =========================
+   * Copa: corazones grandes volando a targets
+   * =========================
+   */
+  let crownInitialized = false;
+  let crownDone = false;
+
+  let crownTX = new Float32Array(0);
+  let crownTY = new Float32Array(0);
+  let crownX  = new Float32Array(0);
+  let crownY  = new Float32Array(0);
+  let crownVX = new Float32Array(0);
+  let crownVY = new Float32Array(0);
+  let crownColor = new Uint8Array(0);
+  let crownAngle = new Uint8Array(0);
+  let crownTargets = [];
+
+  function heartImplicit(u, v){
+    const uu = u*u, vv = v*v;
+    const a = uu + vv - 1;
+    return (a*a*a) - (uu * v*v*v);
+  }
+
+  function generateHeartFillTargets(count, cx, cy, scalePx) {
+    const pts = [];
+    const minDist = Math.max(10*dpr, (CONFIG.treeHeartBigSize * 0.45) * dpr);
+    const cell = minDist;
+    const invCell = 1 / cell;
+    const grid = new Map();
+    function key(ix, iy){ return (ix << 16) ^ (iy & 0xffff); }
+
+    let attempts = 0;
+    const maxAttempts = count * 90;
+
+    while (pts.length < count && attempts < maxAttempts) {
+      attempts++;
+
+      const u = rndRange(-1.35, 1.35);
+      const v = rndRange(-1.15, 1.45);
+      if (heartImplicit(u, v) > 0) continue;
+
+      const x = cx + u * scalePx * 0.62;
+      const y = cy - v * scalePx * 0.58;
+      if (y > layout.trunkTopY + layout.S*0.10) continue;
+
+      const ix = (x * invCell) | 0;
+      const iy = (y * invCell) | 0;
+
+      let ok = true;
+      for (let oy=-1; oy<=1; oy++) {
+        for (let ox=-1; ox<=1; ox++) {
+          const k = key(ix+ox, iy+oy);
+          const idx = grid.get(k);
+          if (idx === undefined) continue;
+          const p = pts[idx];
+          const dx = x - p.x, dy = y - p.y;
+          if (dx*dx + dy*dy < minDist*minDist) { ok = false; break; }
+        }
+        if (!ok) break;
+      }
+      if (!ok) continue;
+
+      const idx = pts.length;
+      pts.push({ x, y });
+      grid.set(key(ix, iy), idx);
+    }
+
+    while (pts.length < count) {
+      const u = rndRange(-1.28, 1.28);
+      const v = rndRange(-1.10, 1.38);
+      if (heartImplicit(u, v) > 0) continue;
+      pts.push({
+        x: cx + u * scalePx * 0.62,
+        y: cy - v * scalePx * 0.58
+      });
+    }
+
+    return pts;
+  }
+
+  function initCrown() {
+    const n = CONFIG.crownHeartCount;
+
+    crownTX = new Float32Array(n);
+    crownTY = new Float32Array(n);
+    crownX  = new Float32Array(n);
+    crownY  = new Float32Array(n);
+    crownVX = new Float32Array(n);
+    crownVY = new Float32Array(n);
+    crownColor = new Uint8Array(n);
+    crownAngle = new Uint8Array(n);
+
+    crownTargets = generateHeartFillTargets(n, layout.crownCx, layout.crownCy, layout.crownScalePx);
+    for (let i=0;i<n;i++) {
+      const t = crownTargets[i];
+      crownTX[i] = t.x;
+      crownTY[i] = t.y;
+
+      crownX[i] = t.x + rndN() * layout.S * 0.10;
+      crownY[i] = t.y - layout.S * (0.22 + 0.12*rnd()) + rndN() * layout.S * 0.05;
+
+      crownVX[i] = rndN() * 26 * dpr;
+      crownVY[i] = rndN() * 18 * dpr;
+
+      crownColor[i] = rndInt(SPRITES.big.length);
+      crownAngle[i] = rndInt(8);
+    }
+
+    crownInitialized = true;
+    crownDone = false;
+    stageTimer = 0;
+  }
+
+  function rebuildCrownTargets(preserve) {
+    if (!layout) return;
+    if (!crownInitialized) return;
+
+    const n = CONFIG.crownHeartCount;
+    const prevDone = crownDone;
+    const prevStage = treeStage;
+
+    const newTargets = generateHeartFillTargets(n, layout.crownCx, layout.crownCy, layout.crownScalePx);
+    crownTargets = newTargets;
+
+    for (let i=0;i<n;i++) {
+      crownTX[i] = newTargets[i].x;
+      crownTY[i] = newTargets[i].y;
+
+      if (preserve) {
+        if (prevDone || prevStage >= 2) {
+          crownX[i] = crownTX[i];
+          crownY[i] = crownTY[i];
+          crownVX[i] = 0;
+          crownVY[i] = 0;
+        } else {
+          crownX[i] = lerp(crownX[i], crownTX[i], 0.35);
+          crownY[i] = lerp(crownY[i], crownTY[i], 0.35);
+        }
+      }
+    }
+  }
+
+  function finalizeTreeStatic() {
+    treeStaticCtx.setTransform(1,0,0,1,0,0);
+    treeStaticCtx.clearRect(0,0,W,H);
+    treeStaticCtx.drawImage(treeInk, 0, 0);
+
+    const n = CONFIG.crownHeartCount;
+    for (let i=0;i<n;i++) {
+      const img = SPRITES.big[crownColor[i]][crownAngle[i]];
+      treeStaticCtx.drawImage(img, crownTX[i] - img.width*0.5, crownTY[i] - img.height*0.5);
+    }
+  }
+
+  /**
+   * =========================
+   * Hojas: pool
+   * =========================
+   */
+  const leafMax = CONFIG.leafMaxCount;
+  const leafX = new Float32Array(leafMax);
+  const leafY = new Float32Array(leafMax);
+  const leafVX = new Float32Array(leafMax);
+  const leafVY = new Float32Array(leafMax);
+  const leafLife = new Float32Array(leafMax);
+  const leafRot = new Float32Array(leafMax);
+  const leafRotV = new Float32Array(leafMax);
+  const leafColor = new Uint8Array(leafMax);
+  const leafAngle = new Uint8Array(leafMax);
+  const leafActive = new Uint8Array(leafMax);
+
+  let leafSpawnAcc = 0;
+
+  function spawnLeaf() {
+    for (let i=0;i<leafMax;i++) {
+      if (leafActive[i]) continue;
+
+      const p = crownTargets[rndInt(crownTargets.length)];
+      leafActive[i] = 1;
+      leafX[i] = p.x + rndN() * 10 * dpr;
+      leafY[i] = p.y + rndN() * 10 * dpr;
+
+      leafVX[i] = (rndN() * 26 + rndRange(-12, 12)) * dpr;
+      leafVY[i] = (rndN() * 22 + rndRange(-10, 10)) * dpr;
+
+      leafLife[i] = 1.0;
+      leafRot[i] = rndRange(0, Math.PI*2);
+      leafRotV[i] = rndN() * 1.6;
+
+      leafColor[i] = rndInt(SPRITES.leaf.length);
+      leafAngle[i] = rndInt(8);
+      return;
+    }
+  }
+
+  /**
+   * =========================
+   * Texto: partículas
+   * =========================
+   */
+  const WORDS = ["te amo","mucho","con","demasiado","y","con","bastante","mi","pedacito","de","queso"];
+  let wordIndex = 0;
+  let wordElapsed = 0;
+  let wordFormedAt = -1;
+  let settleStableAcc = 0;
+
+  const txtMax = CONFIG.textMaxParticles;
+  const txtTX = new Float32Array(txtMax);
+  const txtTY = new Float32Array(txtMax);
+  let txtTargetCount = 0;
+
+  const txtX = new Float32Array(txtMax);
+  const txtY = new Float32Array(txtMax);
+  const txtVX = new Float32Array(txtMax);
+  const txtVY = new Float32Array(txtMax);
+  const txtA = new Float32Array(txtMax);
+  const txtActive = new Uint8Array(txtMax);
+  let txtCount = 0;
+
+  function buildWordTargets(word) {
+    if (!layout) return;
+
+    const auxW = Math.max(320*dpr, Math.floor(W * 0.86));
+    const auxH = Math.max(180*dpr, Math.floor(H * 0.28));
+    wordCanvas.width = auxW;
+    wordCanvas.height = auxH;
+
+    wordCtx.setTransform(1,0,0,1,0,0);
+    wordCtx.clearRect(0,0,auxW,auxH);
+
+    const baseFont = Math.floor(Math.min(W, H) * 0.13);
+    const fontSize = clamp(baseFont, Math.floor(40*dpr), Math.floor(170*dpr));
+
+    wordCtx.fillStyle = "#000";
+    wordCtx.textAlign = "center";
+    wordCtx.textBaseline = "middle";
+    wordCtx.font = `900 ${fontSize}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
+
+    const cx = auxW * 0.5;
+    const cy = auxH * 0.5;
+    wordCtx.fillText(word, cx, cy);
+
+    const img = wordCtx.getImageData(0,0,auxW,auxH).data;
+
+    let gap = Math.max(2, Math.floor(CONFIG.textSampleGap * dpr));
+    let points = [];
+
+    function sampleWithGap(g) {
+      points.length = 0;
+      const thresh = 20;
+      for (let y=0; y<auxH; y+=g) {
+        const row = y * auxW * 4;
+        for (let x=0; x<auxW; x+=g) {
+          const a = img[row + x*4 + 3];
+          if (a > thresh) points.push(x, y);
+        }
+      }
+    }
+
+    sampleWithGap(gap);
+    while (points.length/2 > txtMax && gap < 18*dpr) {
+      gap = (gap * 1.25) | 0;
+      sampleWithGap(gap);
+    }
+
+    const count = Math.min(txtMax, points.length/2);
+    const stride = Math.max(1, Math.floor((points.length/2) / count));
+
+    const targetCX = layout.cx;
+    const targetCY = layout.H * 0.23;
+
+    let minX =  1e9, minY =  1e9;
+    let maxX = -1e9, maxY = -1e9;
+
+    let idx = 0, wrote = 0;
+    while (wrote < count && idx < points.length) {
+      const x = points[idx], y = points[idx+1];
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+      idx += 2 * stride;
+      wrote++;
+    }
+
+    const midX = (minX + maxX) * 0.5;
+    const midY = (minY + maxY) * 0.5;
+
+    const offX = targetCX - (auxW*0.5) + (cx - midX);
+    const offY = targetCY - (auxH*0.5) + (cy - midY);
+
+    idx = 0; wrote = 0;
+    while (wrote < count && idx < points.length) {
+      txtTX[wrote] = points[idx] + offX;
+      txtTY[wrote] = points[idx+1] + offY;
+      idx += 2 * stride;
+      wrote++;
+    }
+    txtTargetCount = wrote;
+  }
+
+  function assignTargetsToParticles(resetHard) {
+    const jitter = CONFIG.textSpawnJitter * dpr;
+    const reseedDist2 = (CONFIG.textReseedDistance * dpr) ** 2;
+
+    txtCount = txtTargetCount;
+
+    for (let i=0;i<txtMax;i++) {
+      if (i < txtCount) {
+        txtActive[i] = 1;
+
+        const tx = txtTX[i], ty = txtTY[i];
+        const dx = tx - txtX[i], dy = ty - txtY[i];
+        const far = (dx*dx + dy*dy) > reseedDist2;
+
+        if (resetHard || far || txtA[i] === 0) {
+          txtX[i] = tx + rndN() * jitter;
+          txtY[i] = ty + rndN() * jitter * 0.65;
+          txtVX[i] = rndN() * 10 * dpr;
+          txtVY[i] = rndN() * 10 * dpr;
+          txtA[i] = 0.10;
+        }
+      } else {
+        txtActive[i] = 0;
+      }
+    }
+  }
+
+  function snapTextToTargets() {
+    for (let i=0;i<txtCount;i++) {
+      txtX[i] = txtTX[i];
+      txtY[i] = txtTY[i];
+      txtVX[i] = 0;
+      txtVY[i] = 0;
+      txtA[i] = 1;
+    }
+  }
+
+  function rebuildTextTargets(preserve) {
+    const resetHard = !preserve;
+    buildWordTargets(WORDS[wordIndex]);
+    assignTargetsToParticles(resetHard);
+  }
+
+  function nextWord(tSec) {
+    wordIndex = (wordIndex + 1) % WORDS.length;
+    wordElapsed = 0;
+    wordFormedAt = -1;
+    settleStableAcc = 0;
+
+    buildWordTargets(WORDS[wordIndex]);
+    assignTargetsToParticles(false);
+  }
+
+  /**
+   * =========================
+   * Contador
+   * =========================
+   */
+  const sinceEl = document.getElementById("sinceValue");
+  const startDate = new Date(2024, 8, 30, 0, 0, 0, 0);
+
+  function pad2(n){ return n < 10 ? "0"+n : ""+n; }
+
+  function updateSince() {
+    const now = new Date();
+    let diff = now - startDate;
+    if (diff < 0) diff = 0;
+
+    const dayMs = 86400000;
+    const days = Math.floor(diff / dayMs);
+    const rem = diff - days * dayMs;
+
+    const hours = Math.floor(rem / 3600000);
+    const rem2 = rem - hours * 3600000;
+    const mins = Math.floor(rem2 / 60000);
+    const rem3 = rem2 - mins * 60000;
+    const secs = Math.floor(rem3 / 1000);
+
+    sinceEl.textContent = `${days} DÍAS • ${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`;
+  }
+  setInterval(updateSince, 1000);
+  updateSince();
+
+  /**
+   * =========================
+   * Input: click => SOLO palabra actual al instante
+   * (no cuenta clicks dentro del panel)
+   * =========================
+   */
+  function maybeInstantCurrentWord(e) {
+    if (!CONFIG.instantCurrentWordOnClick) return;
+    if (e && e.target && e.target.closest && e.target.closest("#videoPanel")) return;
+    const now = performance.now() / 1000;
+    snapTextToTargets();
+    settleStableAcc = CONFIG.textSettleStableTime;
+    if (wordFormedAt < 0) wordFormedAt = now;
+  }
+  window.addEventListener("pointerdown", maybeInstantCurrentWord, { passive: true });
+  window.addEventListener("touchstart", maybeInstantCurrentWord, { passive: true });
+
+  /**
+   * =========================
+   * Loop: Árbol
+   * =========================
+   */
+  function drawTreeStage0(dt) {
+    const total = treeSegments.length;
+    if (total === 0) return;
+
+    const prevInt = segCursorInt;
+    segCursor = Math.min(total, segCursor + CONFIG.treeDrawSegmentsPerSecond * dt);
+    segCursorInt = Math.floor(segCursor);
+
+    for (let i=prevInt;i<segCursorInt;i++) {
+      const s = treeSegments[i];
+      treeInkCtx.lineWidth = s.w;
+      treeInkCtx.beginPath();
+      treeInkCtx.moveTo(s.x0, s.y0);
+      treeInkCtx.lineTo(s.x1, s.y1);
+      treeInkCtx.stroke();
+    }
+
+    treeProgress01 = segCursor / total;
+
+    treeCtx.setTransform(1,0,0,1,0,0);
+    treeCtx.clearRect(0,0,W,H);
+    treeCtx.drawImage(treeInk, 0, 0);
+
+    if (segCursorInt >= total) {
+      treeStage = 1;
+      if (!crownInitialized) initCrown();
+      stageTimer = 0;
+    }
+  }
+
+  function drawTreeStage1(dt, tSec) {
+    stageTimer += dt;
+
+    const spring = CONFIG.crownSpring;
+    const damp = CONFIG.crownDamping;
+    const settleR = CONFIG.crownSettleRadius * dpr;
+    const settleR2 = settleR * settleR;
+
+    const n = CONFIG.crownHeartCount;
+    let settled = 0;
+
+    for (let i=0;i<n;i++) {
+      const tx = crownTX[i], ty = crownTY[i];
+      let x = crownX[i],  y = crownY[i];
+
+      const dx = tx - x;
+      const dy = ty - y;
+
+      let vx = crownVX[i] + dx * spring * dt;
+      let vy = crownVY[i] + dy * spring * dt;
+
+      const drag = Math.exp(-damp * dt);
+      vx *= drag;
+      vy *= drag;
+
+      const w = Math.sin(tSec * 1.1 + i*0.23) * 2.4 * dpr;
+      vx += w * dt;
+
+      x += vx;
+      y += vy;
+
+      crownX[i] = x; crownY[i] = y;
+      crownVX[i] = vx; crownVY[i] = vy;
+
+      if (dx*dx + dy*dy < settleR2) settled++;
+    }
+
+    const settlePct = settled / n;
+
+    treeCtx.setTransform(1,0,0,1,0,0);
+    treeCtx.clearRect(0,0,W,H);
+    treeCtx.drawImage(treeInk, 0, 0);
+
+    for (let i=0;i<n;i++) {
+      const img = SPRITES.big[crownColor[i]][crownAngle[i]];
+      treeCtx.drawImage(img, crownX[i] - img.width*0.5, crownY[i] - img.height*0.5);
+    }
+
+    if (settlePct >= CONFIG.crownSettleThreshold || stageTimer >= CONFIG.crownMaxTime) {
+      for (let i=0;i<n;i++) {
+        crownX[i] = crownTX[i];
+        crownY[i] = crownTY[i];
+        crownVX[i] = 0;
+        crownVY[i] = 0;
+      }
+      crownDone = true;
+      finalizeTreeStatic();
+      treeStage = 2;
+      leafSpawnAcc = 0;
+      for (let i=0;i<leafMax;i++) leafActive[i] = 0;
+    }
+  }
+
+  function drawTreeStage2(dt, tSec) {
+    treeCtx.setTransform(1,0,0,1,0,0);
+    treeCtx.clearRect(0,0,W,H);
+    treeCtx.drawImage(treeStatic, 0, 0);
+
+    leafSpawnAcc += CONFIG.leavesPerSecond * dt;
+    const toSpawn = Math.min(5, leafSpawnAcc | 0);
+    if (toSpawn > 0) leafSpawnAcc -= toSpawn;
+    for (let i=0;i<toSpawn;i++) spawnLeaf();
+
+    const g = CONFIG.leafGravity * dpr;
+    const wind = (Math.sin(tSec * 0.55) * 0.65 + Math.sin(tSec * 0.17) * 0.35) * (CONFIG.leafWindStrength * dpr);
+    const drag = CONFIG.leafDrag;
+
+    for (let i=0;i<leafMax;i++) {
+      if (!leafActive[i]) continue;
+
+      let x = leafX[i], y = leafY[i];
+      let vx = leafVX[i], vy = leafVY[i];
+
+      vx += (wind + Math.sin(tSec*1.1 + i*0.9) * 18 * dpr) * dt;
+      vy += g * dt;
+
+      vx *= drag;
+      vy *= drag;
+
+      x += vx * dt;
+      y += vy * dt;
+
+      leafRot[i] += leafRotV[i] * dt;
+      leafLife[i] -= dt * 0.07;
+
+      leafX[i] = x; leafY[i] = y;
+      leafVX[i] = vx; leafVY[i] = vy;
+
+      if (y > H + 80*dpr || x < -120*dpr || x > W + 120*dpr || leafLife[i] <= 0) {
+        leafActive[i] = 0;
+        continue;
+      }
+
+      const aIdx = (leafAngle[i] + ((leafRot[i] * 1.7) | 0)) & 7;
+      const img = SPRITES.leaf[leafColor[i]][aIdx];
+
+      treeCtx.globalAlpha = clamp(leafLife[i], 0, 1);
+      treeCtx.drawImage(img, x - img.width*0.5, y - img.height*0.5);
+    }
+    treeCtx.globalAlpha = 1;
+  }
+
+  /**
+   * =========================
+   * Texto: update + draw
+   * =========================
+   */
+  function updateAndDrawText(dt, tSec) {
+    wordElapsed += dt;
+
+    const settleR = CONFIG.textSettleRadius * dpr;
+    const settleR2 = settleR * settleR;
+
+    let settled = 0;
+    let activeCount = 0;
+
+    const spring = CONFIG.textSpring;
+    const damp = CONFIG.textDamping;
+    const drag = Math.exp(-damp * dt);
+    const baseSpeed = CONFIG.textBaseSpeed;
+
+    const frozen = (wordFormedAt >= 0);
+
+    for (let i=0;i<txtCount;i++) {
+      if (!txtActive[i]) continue;
+      activeCount++;
+
+      const tx = txtTX[i], ty = txtTY[i];
+      let x = txtX[i], y = txtY[i];
+
+      const dx = tx - x;
+      const dy = ty - y;
+
+      let vx = (txtVX[i] + dx * spring * dt) * drag;
+      let vy = (txtVY[i] + dy * spring * dt) * drag;
+
+      if (!frozen) {
+        const wob = Math.sin(tSec*1.7 + i*0.13) * 4.2 * dpr;
+        vx += wob * dt * 0.55;
+      } else {
+        vx *= 0.92;
+        vy *= 0.92;
+      }
+
+      x += vx * dt * baseSpeed;
+      y += vy * dt * baseSpeed;
+
+      txtX[i] = x; txtY[i] = y;
+      txtVX[i] = vx; txtVY[i] = vy;
+
+      txtA[i] = Math.min(1, txtA[i] + dt * 1.4);
+
+      if (dx*dx + dy*dy < settleR2) settled++;
+    }
+
+    const settlePct = activeCount ? (settled / activeCount) : 1;
+
+    if (!frozen) {
+      const canDeclare = (wordElapsed >= CONFIG.textMinFormTime);
+      if (canDeclare && settlePct >= CONFIG.textSettleThreshold) {
+        settleStableAcc += dt;
+      } else {
+        settleStableAcc = 0;
+      }
+
+      if (settleStableAcc >= CONFIG.textSettleStableTime) {
+        wordFormedAt = tSec;
+      }
+
+      if (wordFormedAt < 0 && wordElapsed >= CONFIG.textMaxWordTime) {
+        snapTextToTargets();
+        wordFormedAt = tSec;
+        settleStableAcc = CONFIG.textSettleStableTime;
+      }
+    }
+
+    if (wordFormedAt >= 0) {
+      if ((tSec - wordFormedAt) >= CONFIG.textHoldAfterFormed) {
+        nextWord(tSec);
+      }
+    }
+
+    textCtx.setTransform(1,0,0,1,0,0);
+    textCtx.clearRect(0,0,W,H);
+
+    const img = SPRITES.text[0];
+    for (let i=0;i<txtCount;i++) {
+      if (!txtActive[i]) continue;
+
+      const x = txtX[i] - img.width*0.5;
+      const y = txtY[i] - img.height*0.5;
+
+      const pulse = frozen ? 1.0 : (0.94 + 0.05 * Math.sin(tSec*1.6 + i*0.21));
+      textCtx.globalAlpha = txtA[i] * 0.98;
+
+      const w = img.width * pulse;
+      const h = img.height * pulse;
+      textCtx.drawImage(img, x + (img.width - w)*0.5, y + (img.height - h)*0.5, w, h);
+    }
+    textCtx.globalAlpha = 1;
+  }
+
+  /**
+   * =========================
+   * Loop principal
+   * =========================
+   */
+  let lastT = performance.now();
+  function frame(t) {
+    const dt = clamp((t - lastT) / 1000, 0, 0.05);
+    lastT = t;
+    const tSec = t / 1000;
+
+    if (treeStage === 0) drawTreeStage0(dt);
+    else if (treeStage === 1) drawTreeStage1(dt, tSec);
+    else drawTreeStage2(dt, tSec);
+
+    updateAndDrawText(dt, tSec);
+
+    requestAnimationFrame(frame);
+  }
+
+  /**
+   * =========================
+   * Boot
+   * =========================
+   */
+  function init() {
+    resize();
+
+    buildWordTargets(WORDS[wordIndex]);
+    assignTargetsToParticles(true);
+
+    treeStage = 0;
+    stageTimer = 0;
+
+    requestAnimationFrame(frame);
+  }
+  init();
+  </script>
+</body>
+</html>
